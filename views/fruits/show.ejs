@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= fruit.name %>></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+  <h1><%= fruit.name %></h1>
+  <img src="<%= fruit.image %>" alt="<%= fruit.name %>">
+  <% if (fruit.isReadyToEat) { %>
+    <p>This fruit is ready to eat!</p>
+  <% } else { %>
+    <p>This fruit is not ready to eat yet.</p>
+  <% } %>
+  <a href="/fruits">Back to All Fruits</a>
+</body>
+</html>

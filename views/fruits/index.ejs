@@ -5,16 +5,24 @@
     <meta name="viewport" content="width=/, initial-scale=1.0">
     <title>All Fruits</title>
     <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
     <%- include('../partials/nav.ejs') %>
      <h1>All Fruits</h1>
+<% if (fruits.length === 0) { %>
+  <p>No fruits yet. <a href="/fruits/new">Add your first fruit!</a></p>
+<% } %>
+
 
   <div class="fruit-grid">
     <% fruits.forEach((fruit) => { %>
       <article class="fruit-card">
         <img src="<%= fruit.image %>" alt="<%= fruit.name %>">
-        <h2><%= fruit.name %></h2>
+        
+        <h2>
+  <a href="/fruits/<%= fruit._id %>"><%= fruit.name %></a>
+</h2>
       </article>
     <% }) %>
   </div>
