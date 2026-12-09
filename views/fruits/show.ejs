@@ -15,6 +15,11 @@
   <% } else { %>
     <p>This fruit is not ready to eat yet.</p>
   <% } %>
+  <a href="/fruits/<%= fruit._id %>/edit">Edit Fruit</a>
+  <b>
+  <form action="/fruits/<%= fruit._id %>?_method=DELETE" method="POST">
+  <button class="delete-button" type="submit">DELETE</button>
+  </form>
   <a href="/fruits">Back to All Fruits</a>
 </body>
 </html>
